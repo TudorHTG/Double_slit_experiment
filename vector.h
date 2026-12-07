@@ -17,4 +17,9 @@ double get_vector_at(vector* v, int index);
 void set_vector_at(vector* v, int index, double value);
 void print_vector(vector* v);
 
+vector* add_vectors(vector* v1, vector* v2);
+vector* scale_vector(vector* v, double scalar);
+double dot_product(vector* v1, vector* v2);
+double vector_norm(vector* v);
+
 #endif
