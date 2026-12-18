@@ -11,13 +11,19 @@ add_executable(double_slit_experiment
         src/domain/matrix.c
         src/service/validator.h
         src/service/validator.c
+        tests/unity/unity.h
+        src/service/simulation.h
+        src/service/simulation.c
+
 )
 target_include_directories(double_slit_experiment PRIVATE
         src/domain
         src/service
         src/ui
 )
-target_link_libraries(double_slit_experiment PRIVATE m)
+if(NOT MSVC)
+    target_link_libraries(double_slit_experiment PRIVATE m)
+endif()
 
 # Test runner
 add_executable(run_tests
@@ -28,6 +34,9 @@ add_executable(run_tests
         src/domain/vector.c
         src/domain/matrix.c
         src/service/validator.c
+        src/service/simulation.c
+        tests/integration/test_integration.c
+
 )
 target_include_directories(run_tests PRIVATE
         tests/unity
@@ -35,4 +44,6 @@ target_include_directories(run_tests PRIVATE
         src/service
 )
 target_compile_definitions(run_tests PRIVATE UNITY_INCLUDE_DOUBLE)
-target_link_libraries(run_tests PRIVATE m)
+if(NOT MSVC)
+    target_link_libraries(run_tests PRIVATE m)
+endif()
