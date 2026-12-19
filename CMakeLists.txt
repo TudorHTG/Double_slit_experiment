@@ -11,9 +11,9 @@ add_executable(double_slit_experiment
         src/domain/matrix.c
         src/service/validator.h
         src/service/validator.c
-        tests/unity/unity.h
         src/service/simulation.h
         src/service/simulation.c
+
 
 )
 target_include_directories(double_slit_experiment PRIVATE
