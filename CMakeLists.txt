@@ -3,47 +3,50 @@ project(Double_slit_experiment C)
 
 set(CMAKE_C_STANDARD 99)
 
-#main app
+include(FetchContent)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+        raylib
+        URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.zip
+)
+FetchContent_MakeAvailable(raylib)
+
 add_executable(double_slit_experiment
         src/ui/main.c
-        src/ui/console_ui.c
+        src/ui/gui.c
         src/domain/vector.c
         src/domain/matrix.c
-        src/service/validator.h
         src/service/validator.c
-        src/service/simulation.h
         src/service/simulation.c
-
-
 )
+
 target_include_directories(double_slit_experiment PRIVATE
         src/domain
         src/service
         src/ui
 )
-if(NOT MSVC)
-    target_link_libraries(double_slit_experiment PRIVATE m)
-endif()
 
-# Test runner
+target_link_libraries(double_slit_experiment PRIVATE raylib m)
+
 add_executable(run_tests
         tests/unity/unity.c
         tests/unit/test_main.c
         tests/unit/test_vector.c
         tests/unit/test_matrix.c
+        tests/integration/test_integration.c
         src/domain/vector.c
         src/domain/matrix.c
         src/service/validator.c
         src/service/simulation.c
-        tests/integration/test_integration.c
-
 )
+
 target_include_directories(run_tests PRIVATE
         tests/unity
         src/domain
         src/service
 )
+
 target_compile_definitions(run_tests PRIVATE UNITY_INCLUDE_DOUBLE)
-if(NOT MSVC)
-    target_link_libraries(run_tests PRIVATE m)
-endif()
+target_link_libraries(run_tests PRIVATE m)
