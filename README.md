@@ -117,7 +117,7 @@ You need **Git**, **CMake 3.20+**, a **C99 compiler**, and an **internet connect
 
 * **Windows (PowerShell with MinGW/GCC):**
   ```powershell
-  git clone 
+  git clone https://github.com/TudorHTG/Double_slit_experiment.git
   cd Double_slit_experiment
   cmake -B build -G "MinGW Makefiles"
   cmake --build build
