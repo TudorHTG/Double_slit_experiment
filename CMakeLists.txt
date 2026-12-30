@@ -50,3 +50,8 @@ target_include_directories(run_tests PRIVATE
 
 target_compile_definitions(run_tests PRIVATE UNITY_INCLUDE_DOUBLE)
 target_link_libraries(run_tests PRIVATE m)
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU")
+    target_compile_options(run_tests PRIVATE --coverage)
+    target_link_options(run_tests PRIVATE --coverage)
+endif()

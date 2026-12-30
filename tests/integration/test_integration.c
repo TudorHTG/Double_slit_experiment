@@ -1,8 +1,10 @@
+
 #include "unity.h"
 #include "simulation.h"
 #include <math.h>
 
 void test_simulation_create_and_invalid_params(void) {
+    TEST_ASSERT_FALSE(is_valid_params(NULL));
     SimParams bad_grid = {5, 30, 5.0, 2.0, 1.0, 0.1};
     SimParams bad_wave = {21, 30, -5.0, 6.0, 1.0, 0.1};
     SimParams bad_slits = {21, 30, 5.0, 25.0, 1.0, 0.1};
