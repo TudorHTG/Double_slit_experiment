@@ -1,0 +1,9 @@
+﻿File 'C:/Users/Timeea/CLionProjects/Double_slit_experiment/src/domain/vector.c'
+Lines executed:86.14% of 101
+File 'C:/Users/Timeea/CLionProjects/Double_slit_experiment/src/domain/matrix.c'
+Lines executed:92.39% of 92
+File 'C:/Users/Timeea/CLionProjects/Double_slit_experiment/src/service/validator.c'
+Lines executed:100.00% of 24
+File 'C:/Users/Timeea/CLionProjects/Double_slit_experiment/src/service/simulation.c'
+Lines executed:92.06% of 63
+Lines executed:90.71% of 280
