@@ -78,7 +78,7 @@ Double_slit_experiment/
 ## Quick Start (Download & Run)
 
 ### Option 1: CLion (Easiest — No Extra Installs Needed)
-1. Click the green **Code** button on GitHub and choose **Download ZIP** (or run `git clone <your-repo-url>`).
+1. Click the green **Code** button on GitHub and choose **Download ZIP** (or run `git clone https://github.com/TudorHTG/Double_slit_experiment.git`).
 2. Unzip the folder and open it in **CLion** (**File → Open**, select the folder containing `CMakeLists.txt`).
 3. If prompted for a toolchain, keep the default bundled **MinGW** / system compiler and click **OK**.
 4. Wait ~1 minute on the first load for CMake to download `raylib` 5.5 automatically via `FetchContent` and print `[Finished]`.
